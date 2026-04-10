@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Остров спокойствия — Пространство для отдыха</title>
+    <style>
+        /* ЦВЕТОВЫЕ ПАЛИТРЫ */
+        :root {
+            --bg-color: #0B1120; 
+            --bg-secondary: #131B2E;
+            --text-color: #E2E8F0; 
+            --text-muted: #94A3B8;
+            --accent-color: #2DD4BF; 
+            --card-bg: #1E293B;
+            --border-radius: 20px; 
+        }
+
+        [data-theme="light"] {
+            --bg-color: #F8FAFC;
+            --bg-secondary: #F1F5F9;
+            --text-color: #1E293B;
+            --text-muted: #64748B;
+            --accent-color: #0D9488; 
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease; 
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding: 0 5%; 
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--bg-secondary);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-color);
+            letter-spacing: 0.5px;
+        }
+
+        .theme-toggle {
+            background-color: var(--card-bg);
+            border: 1px solid var(--bg-secondary);
+            color: var(--text-color);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .hero {
+            padding: 120px 0;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left; 
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: #FFFFFF; 
+            padding: 16px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .features-tabs {
+            padding: 80px 0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tabs-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-muted);
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--card-bg);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .tab-content {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-color); 
+        }
+
+        /* --- НОВЫЕ СТИЛИ ДЛЯ ФОТОГРАФИЙ --- */
+        .vibe-section {
+            padding: 80px 0;
+        }
+
+        .vibe-section h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2rem;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .vibe-photo {
+            width: 100%;
+            height: 350px;
+            object-fit: cover; /* ВАЖНО: чтобы фото не растягивались, а красиво обрезались */
+            border-radius: var(--border-radius); /* Мягкие углы, как просил */
+            transition: opacity 0.3s; /* Плавная смена картинок */
+        }
+        /* -------------------------------- */
+
+        .rules {
+            padding: 60px 0;
+            background-color: var(--bg-secondary);
+            margin: 0 -5%;
+            padding-left: 5%;
+            padding-right: 5%;
+        }
+
+        .rules-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .rules h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .rules-list {
+            list-style: none;
+        }
+
+        .rules-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-muted);
+        }
+
+        .rules-list li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        .final-message {
+            padding: 100px 0;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .final-message p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--bg-secondary);
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .tabs-controls { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Остров спокойствия</div>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Сменить тему">
+            <span id="theme-icon">☀️</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Спрячьте компьютер. Перестаньте решать задачи.</h1>
+            <p>Островок уединения, где от вас ничего не требуют. Приходите, чтобы просто лежать на пуфиках, пить чай и не думать о работе. Мы всё организуем за вас.</p>
+            <a href="https://t.me/ВАШ_ТЕЛЕГРАМ" target="_blank" class="btn">Прийти и отключиться</a>
+        </section>
+
+        <section class="features-tabs">
+            <div class="tabs-controls">
+                <button class="tab-btn active" onclick="openTab(event, 'tab-cinema')">Кино и диалоги</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-music')">Музыка</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-rest')">Просто отдых</button>
+            </div>
+
+            <div id="tab-cinema" class="tab-content active">
+                <h3>Не просто кино, а разговор</h3>
+                <p>Мы смотрим фильмы, которые оставляют приятное послевкусие. Но главное — мы обсуждаем их после. Никакой проверки знаний, только обмен мнениями в уютной обстановке.</p>
+            </div>
+
+            <div id="tab-music" class="tab-content">
+                <h3>Живой звук, медленный ритм</h3>
+                <p>По вечерам звучит акустическая гитара. Никаких навязчивых треков из колонок — только живые, медленные мелодии, если хочется послушать, или возможность взять инструмент в руки.</p>
+            </div>
+
+            <div id="tab-rest" class="tab-content">
+                <h3>Фокус на расслаблении тела</h3>
+                <p>Никаких жестких стульев и столов. Только мягкие коврики, пуфики и положение полулежа. Ваше тело наконец-то выдохнет.</p>
+            </div>
+        </section>
+
+        <!-- ИЗМЕНЕНО: Вместо квадратов тут теперь реальные теги <img> -->
+        <section class="vibe-section">
+            <h2>Атмосфера деталей</h2>
+            <div class="photo-grid">
+                <!-- По умолчанию подгружаются ночные 'n', скрипт ниже их поменяет -->
+                <img src="1n.jpg" alt="Атмосфера пространства 1" class="vibe-photo">
+                <img src="2n.jpg" alt="Атмосфера пространства 2" class="vibe-photo">
+                <img src="3n.jpg" alt="Атмосфера пространства 3" class="vibe-photo">
+            </div>
+        </section>
+
+        <section class="rules">
+            <div class="rules-container">
+                <h2>Формат пространства</h2>
+                <ul class="rules-list">
+                    <li>Никакого алкоголя. Только чистый отдых и ясная голова.</li>
+                    <li>Никаких ссор и агрессии. Это безопасная среда.</li>
+                    <li>Вам не нужно ничего организовывать. Вы просто приходите.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="final-message">
+            <p>"Приходите просто. Мы на одной волне и с удовольствием проведем это время вместе"</p>
+            <a href="https://t.me/ВАШ_ТЕЛЕГРАМ" target="_blank" class="btn">Написать в Telegram</a>
+        </section>
+    </main>
+
+    <footer>
+        © 2024 Пространство для отдыха. Создано для перезагрузки.
+    </footer>
+
+    <script>
+        // Логика вкладок
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabbuttons;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tabbuttons = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // --- НОВАЯ ФУНКЦИЯ ДЛЯ СМЕНЫ КАРТИНОК ---
+        function swapImages(isLightTheme) {
+            const photos = document.querySelectorAll('.vibe-photo');
+            photos.forEach(img => {
+                if (isLightTheme) {
+                    // Меняем n (night) на d (day)
+                    img.src = img.src.replace('n.jpg', 'd.jpg');
+                } else {
+                    // Меняем d (day) на n (night)
+                    img.src = img.src.replace('d.jpg', 'n.jpg');
+                }
+            });
+        }
+
+        // Логика смены темы
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById("theme-icon");
+            
+            if (body.getAttribute("data-theme") === "light") {
+                body.removeAttribute("data-theme");
+                themeIcon.innerText = "☀️";
+                localStorage.setItem("theme", "dark");
+                swapImages(false); // Включили темную тему -> картинки n
+            } else {
+                body.setAttribute("data-theme", "light");
+                themeIcon.innerText = "🌙";
+                localStorage.setItem("theme", "light");
+                swapImages(true); // Включили светлую тему -> картинки d
+            }
+        }
+
+        // Проверка при загрузке страницы
+        window.onload = function() {
+            if (localStorage.getItem("theme") === "light") {
+                document.body.setAttribute("data-theme", "light");
+                document.getElementById("theme-icon").innerText = "🌙";
+                swapImages(true); // Если до этого была светлая тема, ставим дневные фото
+            }
+        }
+    </script>
+
+</body>
+</html>
